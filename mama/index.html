@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uklizeno a film · s láskou Vadim</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{--bg:#fbf4e8;--card:#fffdf8;--ink:#2a1c12;--mut:#57432f;--green:#1e5a41;--red:#94301f;--line:#dcc9a8}
+html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:6rem;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:.2em 0 .5em}
+h1{font-size:1.9rem} h2{font-size:1.5rem} h3{font-size:1.15rem;margin-bottom:.2em}
+main{max-width:52rem;margin:0 auto;padding:1rem}
+header{background:var(--green);color:#fff;text-align:center;padding:.8rem 1rem;font-family:Georgia,serif}
+header b{display:block;font-size:1.25rem}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:2px solid var(--line);z-index:5}
+nav button{flex:1;border:0;border-radius:0;background:transparent;color:var(--ink);min-height:64px;padding:.2rem}
+nav button[aria-current="true"]{background:var(--green);color:#fff;font-weight:700}
+button,input,select{font:inherit;min-height:52px;border-radius:14px}
+button{border:2px solid var(--green);background:var(--card);color:var(--green);padding:.5rem 1rem;cursor:pointer;font-weight:600}
+button.hlavni{background:var(--green);color:#fff}
+button.cervene{background:var(--red);border-color:var(--red);color:#fff}
+button[aria-pressed="true"]{background:var(--green);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #e0a12b;outline-offset:2px}
+input[type=text],input[type=search],input[type=number],select{width:100%;border:2px solid #8a7356;background:#fff;color:var(--ink);padding:.4rem .8rem}
+.karta{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:1rem;margin:0 0 1rem;box-shadow:0 3px 10px rgba(80,50,20,.08)}
+.rada{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}
+.casy{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.casy button{min-height:90px;font-size:1.5rem;font-family:Georgia,serif}
+.mut{color:var(--mut)}
+.ukol{display:flex;gap:.8rem;align-items:flex-start}
+.fajfka{flex:0 0 64px;height:64px;font-size:2rem;line-height:1;padding:0}
+.ukol.ok h3{text-decoration:line-through}
+.ukol.ok{background:#e6f0e4;border-color:var(--green)}
+.ukol>div{flex:1;min-width:0}
+.cas{font-size:2.8rem;font-family:Georgia,serif;text-align:center;font-variant-numeric:tabular-nums}
+.upozorneni{border:3px solid var(--red);background:#fdeae4;border-radius:16px;padding:1rem;margin-bottom:1rem}
+.mrizka{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1rem}
+.mrizka .karta{margin:0}
+.venovani{text-align:center;font-family:Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--red);margin:.5rem 0}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+ol{padding-left:1.3rem;margin:.3rem 0}
+[hidden]{display:none!important}
+#casy2{display:grid;grid-template-columns:repeat(4,1fr)}
+#casy2 button{padding:.4rem .1rem}
+.fajfka{flex-basis:56px;height:56px}
+.ukol .rada{margin-bottom:0}
+.ukol .rada button{padding:.4rem .65rem}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1e5a41">
+<meta name="apple-mobile-web-app-title" content="Úklid a film">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+</head>
+<body>
+<header><b>Uklizeno a film</b>Pro mámu, s láskou Vadim</header>
+<main>
+<p id="bezpameti" class="upozorneni" hidden>Tenhle prohlížeč teď neumí ukládat. Všechno funguje, jen si to po zavření nezapamatuje.</p>
+<section data-obrazovka="domu">
+  <div class="karta" style="text-align:center">
+    <p class="venovani">Mami, veselé Vánoce.<br>S láskou Vadim</p>
+    <p>Udělal jsem ti pomocníka, aby bylo dřív hotovo a zbyl čas na to hezké. Uklidíme kousek a pak hurá na film. Prach na tebe počká, ten nikam nespěchá.</p>
+  </div>
+  <h2>Kolik máš dnes času?</h2>
+  <div class="casy"><button data-cas="10">10 minut</button><button data-cas="20">20 minut</button><button data-cas="40">40 minut</button><button data-cas="60">60 minut</button></div>
+  <p style="text-align:center"><button class="cervene" data-jdi="film">Dnes jen film</button></p>
+</section>
+<section data-obrazovka="uklid" hidden>
+  <h2>Dnešní úklid</h2>
+  <div class="rada" id="casy2"></div>
+  <details class="karta"><summary>Vybrat místnost</summary><div class="rada" id="mistnosti"></div></details>
+  <p id="souhrn" class="mut"></p>
+  <p id="hlaska" role="status"></p>
+  <div id="ukoly"></div>
+  <div id="konecUklidu" class="karta" style="text-align:center" hidden><h2>A máš volno!</h2><p>Zbytek bytu se tváří, že o ničem neví. Teď si sedni.</p><button class="cervene" data-jdi="film">Vybrat film za odměnu</button></div>
+  <div id="odpocet" class="karta" style="text-align:center">
+    <h3>Odpočet (jen když chceš)</h3>
+    <div class="cas" id="cas"></div>
+    <p id="docas" hidden><strong>Čas vypršel. Co je hotové, to se počítá. Teď film.</strong></p>
+    <div class="rada" style="justify-content:center"><button class="hlavni" id="start">Spustit odpočet</button><button id="znovu">Od začátku</button><button data-jdi="film">Na film</button></div>
+  </div>
+</section>
+<section data-obrazovka="film" hidden>
+  <h2>Film za odměnu</h2>
+  <h3>Na co máš náladu?</h3><div class="rada" id="nalady"></div>
+  <h3>Jak dlouhý?</h3><div class="rada" id="delky"></div>
+  <p><button class="cervene" id="vyber" style="width:100%;min-height:72px;font-size:1.3rem">Vyber za mě</button></p>
+  <div id="tip" role="status"></div>
+  <div class="rada" id="pohledy"></div>
+  <details class="karta"><summary>Přidat vlastní film</summary>
+    <form id="pridat">
+      <p><label for="fNazev">Název</label><input type="text" id="fNazev" maxlength="100" autocomplete="off"></p>
+      <p><label for="fDelka">Délka v minutách (nemusíš)</label><input type="number" id="fDelka" min="1" max="599"></p>
+      <p><label for="fNalada">Nálada</label><select id="fNalada"></select></p>
+      <button class="hlavni">Přidat</button> <span id="fStav" role="status"></span>
+    </form>
+  </details>
+  <p id="pocet" class="mut"></p>
+  <div id="filmy" class="mrizka"></div>
+</section>
+<section data-obrazovka="rady" hidden>
+  <h2>Skvrny a rady</h2>
+  <div class="upozorneni"><strong>Nikdy nemíchej Savo (ani jiný chlorový prostředek) s octem, s kyselinami (ani s prostředky na vodní kámen a WC) nebo se čpavkem.</strong> Vzniká jedovatý plyn. Nepoužívej je ani hned po sobě; mezi nimi důkladně opláchni a vyvětrej.<br><br><strong>Ocet a kyselina citronová nepatří na mramor a přírodní kámen.</strong> U skvrn všechno nejdřív vyzkoušej na skrytém místě a řiď se štítkem.</div>
+  <p><label for="hledat">Co tě potrápilo?</label><input type="search" id="hledat" placeholder="např. vino, kava, hrnec" autocomplete="off"></p>
+  <div id="rady"></div>
+</section>
+</main>
+<nav>
+  <button data-jdi="domu">Úvod</button><button data-jdi="uklid">Úklid</button><button data-jdi="film">Film</button><button data-jdi="rady">Rady</button>
+</nav>
+<script>
+"use strict";
+// [mistnost, ukol, minuty, jak casto (dny)]
+const UKOLY = [
+["Kuchyně","Utřít kuchyňskou linku",5,2],["Kuchyně","Vyčistit dřez a baterii",5,3],["Kuchyně","Otřít sporák nebo varnou desku",7,3],
+["Kuchyně","Uklidit nádobí z odkapávače",4,1],["Kuchyně","Naskládat nebo vyskládat myčku",8,1],["Kuchyně","Umýt pár hrnců, co čekají",12,2],
+["Kuchyně","Vytřít mikrovlnku",6,14],["Kuchyně","Projít lednici a vyhodit prošlé",10,7],["Kuchyně","Umýt police v lednici",20,45],
+["Kuchyně","Otřít dvířka skříněk",12,21],["Kuchyně","Odvápnit rychlovarnou konvici",5,30],["Kuchyně","Vyčistit troubu",30,90],
+["Kuchyně","Umýt digestoř a filtr",25,60],["Kuchyně","Vynést odpadky a tříděný odpad",6,3],["Kuchyně","Umýt koš na odpadky",8,30],
+["Kuchyně","Srovnat spíž nebo jednu polici s potravinami",15,45],["Kuchyně","Zamést kuchyň",6,2],["Kuchyně","Vytřít podlahu v kuchyni",12,7],
+["Kuchyně","Vyprat nebo vyměnit utěrky",3,4],["Kuchyně","Otřít jídelní stůl a židle",5,3],
+["Koupelna","Vyčistit umyvadlo",4,3],["Koupelna","Přeleštit zrcadlo",4,7],["Koupelna","Otřít baterie",3,7],
+["Koupelna","Umýt vanu",12,7],["Koupelna","Umýt sprchový kout",15,7],["Koupelna","Vyměnit ručníky",3,7],
+["Koupelna","Vytřít podlahu v koupelně",8,7],["Koupelna","Vyřadit prázdné lahvičky",5,30],["Koupelna","Otřít poličky v koupelně",8,21],
+["Koupelna","Odvápnit sprchovou hlavici",10,60],["Koupelna","Umýt obklady",25,45],["Koupelna","Vyprat koupelnovou předložku",4,21],
+["WC","Vyčistit záchodovou mísu",5,4],["WC","Otřít prkénko, splachovadlo a kliku",4,4],["WC","Vytřít podlahu na WC",5,7],["WC","Doplnit papír a mýdlo",2,7],
+["Obývák","Srovnat polštáře a deky",3,2],["Obývák","Uklidit hrnky a drobnosti ze stolku",4,2],["Obývák","Utřít prach z polic",10,7],
+["Obývák","Otřít televizi a ovladače",5,14],["Obývák","Vysát koberec",10,5],["Obývák","Vysát pohovku",10,30],
+["Obývák","Zalít kytky",5,4],["Obývák","Otřít listy pokojovek",10,45],["Obývák","Probrat hromádku papírů",15,21],
+["Obývák","Umýt jedno okno",20,60],["Obývák","Umýt všechna okna v místnosti",40,120],["Obývák","Vytřít podlahu v obýváku",15,10],["Obývák","Otřít vypínače a kliky",8,30],
+["Ložnice","Ustlat postel",3,1],["Ložnice","Převléct povlečení",15,14],["Ložnice","Utřít noční stolek a prach",7,10],
+["Ložnice","Vysát v ložnici",8,7],["Ložnice","Uklidit oblečení ze židle",7,3],["Ložnice","Srovnat jednu polici ve skříni",15,30],
+["Ložnice","Vyvětrat a vyklepat polštáře",5,7],["Ložnice","Vysát pod postelí",10,45],["Ložnice","Otočit nebo vysát matraci",15,90],
+["Předsíň","Srovnat boty",4,4],["Předsíň","Zamést nebo vysát předsíň",5,3],["Předsíň","Vytřepat rohožku",3,14],
+["Předsíň","Otřít zrcadlo v předsíni",3,14],["Předsíň","Protřídit věšák s bundami",10,45],["Předsíň","Vytřít předsíň",8,7],
+["Prádlo","Roztřídit prádlo a zapnout pračku",6,3],["Prádlo","Pověsit vyprané prádlo",10,3],["Prádlo","Složit suché prádlo",12,3],
+["Prádlo","Uklidit složené prádlo do skříní",8,4],["Prádlo","Vyžehlit pár kousků",20,7],["Prádlo","Spárovat ponožky",5,14],["Prádlo","Vyčistit pračku (zásuvka a těsnění)",15,45],
+["Ostatní","Vyprázdnit jeden šuplík a vrátit jen potřebné",12,30],["Ostatní","Vyčistit vysavač a filtr",10,30],["Ostatní","Umýt telefon a klávesnici",4,14],
+["Ostatní","Zamést balkon",10,30],["Ostatní","Nachystat věci k vyhození nebo darování",20,60]
+];
+
+const FILMY = [{"t":"Pelíšky","r":1999,"d":115,"z":"tragikomedie","n":["smich","dojeti","svatky"],"v":"Dva sousedské byty, dvě rodiny a hlášky, které zná skoro každý."},{"t":"Vesničko má středisková","r":1985,"d":98,"z":"komedie","n":["smich","pohoda"],"v":"Vesnice, kde má každý svou povahu a všichni o sobě všechno vědí."},{"t":"S tebou mě baví svět","r":1982,"d":82,"z":"komedie","n":["smich","pohoda"],"v":"Tatínkové na chalupě s dětmi, a plán odpočinku bere rychle za své."},{"t":"Slunce, seno, jahody","r":1984,"d":83,"z":"komedie","n":["smich","pohoda"],"v":"Praktikant přijíždí do JZD a vesnice si ho okamžitě vezme do parády."},{"t":"Vrchní, prchni!","r":1981,"d":88,"z":"komedie","n":["smich"],"v":"Muž zjistí, že v obleku číšníka mu lidé platí bez mrknutí oka."},{"t":"Na samotě u lesa","r":1976,"d":95,"z":"komedie","n":["pohoda","smich"],"v":"Pražská rodina hledá klid na venkově a nachází hlavně venkov."},{"t":"Kulový blesk","r":1979,"d":82,"z":"komedie","n":["smich"],"v":"Stěhování dvanácti bytů najednou, co by se mohlo pokazit."},{"t":"Marečku, podejte mi pero!","r":1976,"d":91,"z":"komedie","n":["smich"],"v":"Dospělí muži ve večerní škole zjišťují, že lavice umí být záludná."},{"t":"Dívka na koštěti","r":1972,"d":76,"z":"komedie","n":["smich","pohoda"],"v":"Mladá čarodějnice si odskočí mezi lidi a hned je o zábavu postaráno."},{"t":"Adéla ještě nevečeřela","r":1978,"d":102,"z":"komedie, detektivka","n":["smich","napeti"],"v":"Slavný detektiv, pivo, párky a velmi podezřelá rostlina."},{"t":"Tajemství hradu v Karpatech","r":1981,"d":95,"z":"komedie","n":["smich"],"v":"Operní pěvec, podivný hrad a vynálezy, které předběhly dobu."},{"t":"Slavnosti sněženek","r":1984,"d":83,"z":"komedie","n":["pohoda","smich"],"v":"Chataři a místní z Kerska řeší, komu patří slavný úlovek."},{"t":"Kolja","r":1996,"d":105,"z":"drama","n":["dojeti"],"v":"Starý mládenec a malý kluk, kteří si nejdřív vůbec nerozumějí."},{"t":"Musíme si pomáhat","r":2000,"d":120,"z":"tragikomedie","n":["dojeti","napeti"],"v":"Obyčejní lidé v neobyčejné době a jedna velmi těžká volba."},{"t":"Vratné lahve","r":2007,"d":103,"z":"komedie","n":["pohoda","smich"],"v":"Pan učitel v důchodu nastoupí k výkupnímu okénku a rozkvete."},{"t":"Román pro ženy","r":2005,"d":95,"z":"romantická komedie","n":["romantika","smich"],"v":"Dcera, máma a jeden nápadník, kolem kterého je trochu zmatek."},{"t":"Příběhy obyčejného šílenství","r":2005,"d":100,"z":"tragikomedie","n":["smich"],"v":"Lidé, kteří hledají lásku opravdu svéráznými cestami."},{"t":"Tři bratři","r":2014,"d":90,"z":"pohádka, komedie","n":["svatky","pohoda"],"v":"Tři bratři jdou do světa a cestou potkají staré známé pohádky."},{"t":"Princezna se zlatou hvězdou","r":1959,"d":78,"z":"pohádka","n":["svatky"],"v":"Hvězda na čele se schovává těžko, i pod myším kožíškem."},{"t":"S čerty nejsou žerty","r":1985,"d":90,"z":"pohádka","n":["svatky","smich"],"v":"Spravedlnost s rohama přijde na každého, kdo si o ni říká."},{"t":"Lotrando a Zubejda","r":1997,"d":106,"z":"pohádka","n":["svatky","smich"],"v":"Loupežnický synek slíbil poctivost, a to je v řemesle potíž."},{"t":"Šíleně smutná princezna","r":1968,"d":83,"z":"hudební pohádka","n":["svatky","romantika"],"v":"Dva mladí se nechtějí brát na povel, a tak si hrají po svém."},{"t":"Nesmrtelná teta","r":1993,"d":95,"z":"pohádka","n":["svatky"],"v":"Štěstí a Rozum se přou, kdo z nich toho pro člověka udělá víc."},{"t":"Zlatovláska","r":1973,"d":74,"z":"pohádka","n":["svatky","romantika"],"v":"Kuchař ochutná, co neměl, a začne rozumět zvířatům."},{"t":"Tajemství staré bambitky","r":2011,"d":86,"z":"pohádka","n":["svatky","smich"],"v":"Loupežníci, královská pokladna a jedna velmi stará zbraň."},{"t":"Princ a Večernice","r":1979,"d":86,"z":"pohádka","n":["svatky","romantika"],"v":"Princ se vydává přes půl světa za tou, kterou nemůže dostat z hlavy."},{"t":"Pretty Woman","r":1990,"d":119,"z":"romantická komedie","n":["romantika"],"v":"Dva lidé z různých světů zjistí, že se mají co učit jeden od druhého."},{"t":"Notting Hill","r":1999,"d":124,"z":"romantická komedie","n":["romantika","smich"],"v":"Knihkupec z obyčejné čtvrti a zákaznice, kterou zná celý svět."},{"t":"Láska nebeská","r":2003,"d":135,"z":"romantická komedie","n":["romantika","svatky","smich"],"v":"Předvánoční Londýn a hromada příběhů, které se potkávají."},{"t":"Deník Bridget Jonesové","r":2001,"d":97,"z":"romantická komedie","n":["romantika","smich"],"v":"Předsevzetí, trapasy a upřímný deník, ve kterém se každá trochu pozná."},{"t":"Prázdniny","r":2006,"d":135,"z":"romantická komedie","n":["romantika","svatky","pohoda"],"v":"Dvě ženy si na svátky vymění domovy a s nimi i kus života."},{"t":"Sám doma","r":1990,"d":103,"z":"rodinná komedie","n":["svatky","smich"],"v":"Kluk zůstane o Vánocích sám a bere obranu domu velmi vážně."},{"t":"Grinch","r":2000,"d":105,"z":"rodinná komedie","n":["svatky"],"v":"Zelený bručoun má s Vánoci účty, které si chce vyrovnat."},{"t":"Hříšný tanec","r":1987,"d":96,"z":"romantický, taneční","n":["romantika"],"v":"Jedno léto, jeden tanečník a dívka, která přestane stát v koutě."},{"t":"Titanic","r":1997,"d":194,"z":"romantické drama","n":["romantika","dojeti"],"v":"Velká loď a ještě větší city, kapesníky po ruce."},{"t":"Ďábel nosí Pradu","r":2006,"d":109,"z":"komedie, drama","n":["smich","pohoda"],"v":"Nová asistentka a šéfová, jejíž pohled stačí místo výtky."},{"t":"Amélie z Montmartru","r":2001,"d":122,"z":"romantická komedie","n":["pohoda","romantika"],"v":"Nesmělá dívka potají zařizuje druhým radost."},{"t":"Co jsme komu udělali?","r":2014,"d":97,"z":"komedie","n":["smich"],"v":"Rodiče čtyř dcer doufají aspoň u té poslední v zetě podle svých představ."},{"t":"Bábovky","r":2020,"d":97,"z":"drama, komedie","n":["dojeti","pohoda"],"v":"Ženské osudy, které se prolínají víc, než by kdo čekal."},{"t":"Teroristka","r":2019,"d":95,"z":"komedie, drama","n":["napeti","smich"],"v":"Učitelce v důchodu dojde trpělivost s místním dravcem."},{"t":"Po čem muži touží","r":2018,"d":95,"z":"komedie","n":["smich"],"v":"Sebevědomý šéfredaktor se probudí a svět vidí z druhé strany."},{"t":"Špunti na vodě","r":2017,"d":83,"z":"komedie","n":["smich","pohoda"],"v":"Vodácký výlet s dětmi, kde suché nezůstane skoro nic."},{"t":"Casablanca","r":1942,"d":102,"z":"romantické drama","n":["romantika","dojeti"],"v":"Válečný čas, jeden bar a setkání, které přijde v nejméně vhodnou chvíli."},{"t":"Prázdniny v Římě","r":1953,"d":118,"z":"romantická komedie","n":["romantika","pohoda"],"v":"Princezna si na den odskočí od povinností. Dobře jí tak."},{"t":"Někdo to rád horké","r":1959,"d":120,"z":"komedie","n":["smich"],"v":"Dva muzikanti se schovají do dámské kapely a drží tvar."},{"t":"Za zvuků hudby","r":1965,"d":174,"z":"muzikál","n":["pohoda","dojeti","svatky"],"v":"Vychovatelka přinese do přísného domu zpěv."},{"t":"Zelená míle","r":1999,"d":189,"z":"drama","n":["dojeti","napeti"],"v":"Dozorce potká vězně, který se vymyká všemu, co zná."},{"t":"Vykoupení z věznice Shawshank","r":1994,"d":142,"z":"drama","n":["dojeti","napeti"],"v":"O trpělivosti, přátelství a naději, která se nevzdává."},{"t":"Pýcha a předsudek","r":2005,"d":127,"z":"romantické drama","n":["romantika"],"v":"Bystrá Elizabeth a pan Darcy, kteří o sobě mají hned jasno."},{"t":"Rozum a cit","r":1995,"d":136,"z":"romantické drama","n":["romantika"],"v":"Dvě sestry, každá miluje po svém."},{"t":"Malé ženy","r":2019,"d":134,"z":"drama","n":["dojeti","pohoda"],"v":"Čtyři sestry, jejich sny a teplo domova."},{"t":"Cesta z města","r":2000,"d":104,"z":"komedie","n":["pohoda","smich"],"v":"Programátor s dítětem na venkově potká přírodu i její zastánkyni."},{"t":"Mamma Mia! Here We Go Again","r":2018,"d":114,"z":"muzikál","n":["romantika","pohoda"],"v":"Zpátky na ostrov, do mládí i mezi známé písničky."},{"t":"Lepší už to nebude","r":1997,"d":138,"z":"romantická komedie","n":["smich","romantika"],"v":"Protivný spisovatel zjišťuje, že zlepšit se jde i nerad."},{"t":"Vzhůru do oblak","r":2009,"d":96,"z":"animovaný","n":["dojeti","smich"],"v":"Starší pán přiváže k domu balonky a vyrazí za snem."},{"t":"Ratatouille","r":2007,"d":110,"z":"animovaný","n":["pohoda","smich"],"v":"Potkan s jemným čichem chce vařit v Paříži."},{"t":"Shrek","r":2001,"d":90,"z":"animovaný","n":["smich","pohoda"],"v":"Zlobr chce mít klid ve své bažině, ale pohádky mají jiný názor."},{"t":"Ledové království","r":2013,"d":101,"z":"animovaný","n":["svatky","pohoda"],"v":"Dvě sestry, věčná zima a velmi nadšený sněhulák."},{"t":"Vražda v Orient expresu","r":2017,"d":114,"z":"detektivka","n":["napeti"],"v":"Zasněžený vlak, uzavřený vagon a detektiv s knírem, který se nedá přehlédnout."},{"t":"Na nože","r":2019,"d":130,"z":"detektivka, komedie","n":["napeti","smich"],"v":"Bohatá rodina, jeden detektiv a spousta vytáček u jednoho stolu."},{"t":"Chyť mě, když to dokážeš","r":2002,"d":140,"z":"kriminální komedie","n":["napeti","smich"],"v":"Mladý podvodník a vytrvalý agent hrají dlouhou honičku."},{"t":"Dannyho parťáci","r":2001,"d":117,"z":"kriminální komedie","n":["napeti","smich"],"v":"Parta odborníků plánuje velkou věc s velkým stylem."},{"t":"Indiana Jones a dobyvatelé ztracené archy","r":1981,"d":115,"z":"dobrodružný","n":["napeti"],"v":"Archeolog s bičem a kloboukem, který má málokdy klidný den."},{"t":"Piráti z Karibiku: Prokletí Černé perly","r":2003,"d":143,"z":"dobrodružný","n":["napeti","smich"],"v":"Svérázný kapitán chce zpátky svou loď."},{"t":"Zápisník jedné lásky","r":2004,"d":123,"z":"romantické drama","n":["romantika","dojeti"],"v":"Příběh z jednoho zápisníku, u kterého se hodí kapesník."},{"t":"Terminál","r":2004,"d":128,"z":"komedie, drama","n":["pohoda","smich"],"v":"Muž uvízne na letišti a zařídí si tam docela slušný život."},{"t":"Julie a Julia","r":2009,"d":123,"z":"komedie, drama","n":["pohoda"],"v":"Dvě ženy, jedna kuchařka a hodně másla."},{"t":"Sestra v akci","r":1992,"d":100,"z":"hudební komedie","n":["smich","pohoda"],"v":"Zpěvačka se schová v klášteře a sbor najednou zní jinak."},{"t":"Táta v sukni","r":1993,"d":125,"z":"komedie","n":["smich","dojeti"],"v":"Tatínek se kvůli dětem promění v dokonalou hospodyni."},{"t":"Samotáři","r":2000,"d":103,"z":"tragikomedie","n":["smich","romantika"],"v":"Pár Pražanů, jejichž cesty se pletou, až to jiskří."},{"t":"Šakalí léta","r":1993,"d":110,"z":"muzikál","n":["smich","pohoda"],"v":"Padesátá léta, rokenrol a kluk, který rozhýbe celou čtvrť."},{"t":"Pupendo","r":2003,"d":120,"z":"tragikomedie","n":["smich"],"v":"Umělec bez zakázek vyrábí kasičky a drží si humor."},{"t":"Ženy v běhu","r":2019,"d":93,"z":"komedie","n":["smich","dojeti"],"v":"Maminka se třemi dcerami skládá rodinnou štafetu."},{"t":"Ať žijí duchové!","r":1977,"d":84,"z":"rodinná komedie","n":["pohoda","svatky"],"v":"Děti, zřícenina hradu a duch, který rád pomůže."},{"t":"Tři veteráni","r":1984,"d":93,"z":"pohádka","n":["svatky","smich"],"v":"Tři vysloužilí vojáci dostanou kouzelné dary a s nimi starosti."},{"t":"Čarodějův učeň","r":1978,"d":72,"z":"animovaný","n":["svatky"],"v":"Chudý chlapec se učí v temném mlýně a jde mu o hodně."},{"t":"Mrazík","r":1965,"d":82,"z":"pohádka","n":["svatky","smich"],"v":"Hřib, zamrzlý les a Nastěnka, kterou tu o svátcích znáte."},{"t":"Zrodila se hvězda","r":2018,"d":135,"z":"hudební drama","n":["dojeti","romantika"],"v":"Zpěvák objeví hlas, který stojí za pozornost."},{"t":"Bohemian Rhapsody","r":2018,"d":134,"z":"životopisný","n":["pohoda","dojeti"],"v":"Příběh kapely Queen s hudbou, u které se nedá sedět."},{"t":"Králova řeč","r":2010,"d":118,"z":"drama","n":["dojeti"],"v":"Budoucí král a učitel, který ho učí nebát se vlastního hlasu."},{"t":"Zelená kniha","r":2018,"d":130,"z":"drama, komedie","n":["pohoda","dojeti"],"v":"Uhlazený klavírista a hovorný řidič na dlouhé cestě."},{"t":"Marťan","r":2015,"d":141,"z":"sci-fi","n":["napeti","pohoda"],"v":"Kosmonaut sám na Marsu a brambory jako plán."},{"t":"Návrat do budoucnosti","r":1985,"d":115,"z":"sci-fi komedie","n":["napeti","smich"],"v":"Kluk, vědec a auto, které neumí jen parkovat."},{"t":"Paddington","r":2014,"d":95,"z":"rodinný","n":["pohoda","smich"],"v":"Zdvořilý medvěd v Londýně a jeho láska k marmeládě."},{"t":"V hlavě","r":2015,"d":94,"z":"animovaný","n":["dojeti","smich"],"v":"Emoce jedné holčičky dostanou vlastní hlas."},{"t":"Kráska a zvíře","r":2017,"d":129,"z":"muzikál, pohádka","n":["romantika","svatky"],"v":"Zakletý zámek, mluvící nádobí a dívka s knihou."},{"t":"Život je krásný","r":1997,"d":116,"z":"tragikomedie","n":["dojeti"],"v":"Tatínek chrání syna fantazií v těžké době."},{"t":"Svatba mého nejlepšího přítele","r":1997,"d":104,"z":"romantická komedie","n":["romantika","smich"],"v":"Kamarádka zjistí, že nejlepší přítel se žení, a má plán."},{"t":"Pomáda","r":1978,"d":110,"z":"muzikál","n":["romantika","pohoda"],"v":"Kožené bundy, sukně do kola a písničky na celý večer."},{"t":"Krokodýl Dundee","r":1986,"d":104,"z":"komedie","n":["smich","romantika"],"v":"Muž z australské divočiny přijede do New Yorku."},{"t":"Dokonalý trik","r":2006,"d":125,"z":"drama, mysteriózní","n":["napeti"],"v":"Dva kouzelníci a soupeření, u kterého je potřeba se dívat pozorně."},{"t":"Lion","r":2015,"d":118,"z":"drama","n":["dojeti"],"v":"Dospělý muž hledá domov, na který si pamatuje jen útržky."}];
+// [nazev, dalsi hledana slova, [kroky], poznamka]
+const RADY = [
+["Červené víno na textilu","vino ubrus",["Hned odsaj papírovou utěrkou, netřít.","Zasyp solí a nech pár minut nasávat.","Propláchni studenou vodou zezadu.","Vyper podle štítku, sušit až když skvrna zmizí."],""],
+["Káva a čaj","hrnek",["Odsaj, propláchni vlažnou vodou.","Namoč do litru vody se lžící octa a trochou pracího prostředku.","Vyper podle štítku."],"Ocet nejdřív vyzkoušej na skrytém místě."],
+["Mastnota na oblečení","olej sadlo omacka maslo",["Zasyp škrobem nebo dětským pudrem na 15 minut a vyklepej.","Vetři kapku prostředku na nádobí.","Vyper podle štítku."],""],
+["Krev","rana",["Jen studená voda, teplá krev zapeče.","Vetři trochu mýdla nebo žlučového mýdla.","Vyper v chladnější vodě."],"Enzymové prostředky nedávej na vlnu a hedvábí."],
+["Tráva","zelena kolena",["Potři žlučovým mýdlem nebo trochou lihu.","Nech chvíli působit.","Vyper, ne v horké vodě."],"Líh zkus nejdřív na skrytém místě."],
+["Čokoláda a kakao","bonbon",["Seškrábni přebytek lžičkou.","Propláchni studenou vodou zezadu.","Vetři prací gel a vyper."],""],
+["Kečup a rajčatová omáčka","rajce protlak",["Seškrábni, netřít.","Propláchni studenou vodou z rubu.","Potři prostředkem na nádobí a vyper."],""],
+["Ovoce a borůvky","malina tresne dzem marmelada",["Co nejdřív propláchni studenou vodou.","Potři žlučovým mýdlem.","Vyper, případně s bělidlem na bázi kyslíku."],""],
+["Vosk ze svíčky","svicka parafin",["Nech úplně ztuhnout a opatrně seškrábni.","Zbytek přežehli přes papírovou utěrku na nízký stupeň.","Vyper."],"U umělých vláken žehli jen velmi mírně."],
+["Žvýkačka","zvejkacka",["Dej kus oblečení v sáčku na hodinu do mrazáku.","Ztuhlou žvýkačku seškrábni.","Vyper."],""],
+["Propiska","inkoust fix pero",["Pod skvrnu dej čistý hadřík.","Poklepávej lihem, netřít.","Otři čistou vodou a vyper."],"Vyzkoušej na skrytém místě. Na kůži líh nepoužívej."],
+["Rtěnka a make-up","rtenka licidlo",["Přebytek seber, neroztírej.","Vetři kapku prostředku na nádobí nebo micelární vodu.","Vyper."],""],
+["Pot a žluté fleky","podpazi limecek tricko",["Namaž pastou z jedlé sody a vody.","Nech 30 minut působit.","Vyper; nesuš v sušičce, dokud flek nezmizí."],""],
+["Bláto","hlina boty kalhoty",["Nech zaschnout.","Vykartáčuj nebo vyklepej.","Zbytek potři mýdlem a vyper."],""],
+["Skvrna na koberci","sedacka pohovka calouneni",["Odsaj, co jde, od kraje ke středu.","Poklepávej hadříkem s vlažnou vodou a kapkou saponátu.","Vysaj zbytek vlhkosti suchou utěrkou."],"Nejdřív zkouška na skrytém místě."],
+["Vodní kámen v konvici","vapno odvapneni kyselina citronova",["Na litr vody dej 1 až 2 lžíce kyseliny citronové.","Převař a nech 20 minut stát.","Vylej, několikrát vypláchni a jednou převař čistou vodu."],"Nedrhni topné těleso."],
+["Vodní kámen na sprchové hlavici","sprcha trysky",["Ponoř do sáčku s roztokem octa a vody 1:1.","Nech 30 až 60 minut.","Protři trysky kartáčkem a opláchni."],"Pozor na zlaté, matné a jinak choulostivé povrchy."],
+["Vodní kámen na bateriích","kohoutek vodovod",["Obal hadříkem s roztokem kyseliny citronové.","Nech 15 minut.","Opláchni a vytři do sucha."],"Ne na mramor, přírodní kámen ani choulostivé povrchové úpravy."],
+["Připálený hrnec (nerez, smalt)","pripalenina",["Nalij vodu nad připáleninu a přidej 2 až 3 lžíce jedlé sody.","Chvíli povař a nech do rána odmočit.","Setři měkkou houbou."],""],
+["Připálený hliníkový nebo nepřilnavý povrch","panev teflon hlinik",["Napusť teplou vodu s jarem a nech odmočit.","Seber jemnou houbou nebo dřevěnou vařečkou.","Nepoužívej drátěnku."],"Na hliník ani teflon nedávej sodu."],
+["Zapečená trouba","plechy rost",["Na studenou troubu natři pastu z jedlé sody a vody (ne na topná tělesa).","Nech působit přes noc.","Vytři vlhkým hadrem."],""],
+["Mastná digestoř","filtr odsavac",["Filtr namoč do horké vody s prostředkem na nádobí a sodou.","Po půl hodině vykartáčuj.","Opláchni a nech uschnout."],"Hliníkový filtr sodou nečisti, stačí saponát."],
+["Mikrovlnka","zaschle jidlo",["Ohřej misku vody s plátkem citronu, až se zapaří.","Nech 5 minut zavřené.","Vytři hadříkem."],"Miska bude horká, opatrně."],
+["Plíseň ve spárách","koupelna silikon",["Vyvětrej a vezmi rukavice.","Nanes 3% peroxid vodíku na 30 minut.","Vykartáčuj, opláchni a osuš."],"Peroxid nemíchej s ničím dalším."],
+["Ucpaný odtok","drez sifon vlasy",["Vyndej a očisti sítko a sifon.","Pomůže zvon.","Zalij horkou (ne vařící) vodou."],"Po chemickém čističi odtoku nepřidávej nic dalšího."],
+["Šmouhy na oknech a zrcadlech","sklo lesteni",["Umyj vodou s kapkou saponátu.","Stáhni stěrkou.","Dolešti suchou utěrkou z mikrovlákna, nejlíp mimo přímé slunce."],""],
+["Kroužky od hrnků na dřevě","stul nabytek",["Otři vlhkým hadříkem s kapkou saponátu.","Hned vysuš.","Přelešti přípravkem na nábytek."],"Na dřevo žádný ocet ani mokré louže."],
+["Zápach v lednici","smrad",["Vyhoď, co prošlo, a vytři police vlažnou vodou se sodou.","Vysuš.","Nech uvnitř otevřenou misku se sodou."],""],
+["Zvířecí chlupy","pes kocka srst",["Přejeď gumovou rukavicí nebo vlhkou stěrkou.","Pak vysaj.","Na oblečení pomůže lepicí váleček."],""]
+];
+
+// Ulozeni, pomocne funkce a prepinani obrazovek.
+const KLIC = "uklizeno-a-film-v1";
+let ulozisteOk = true;
+function nacti() {
+  try { const s = localStorage.getItem(KLIC); return s ? JSON.parse(s) : {}; }
+  catch (e) { ulozisteOk = false; return {}; }
+}
+const stav = Object.assign({hotovo:{}, seznam:null, mistnost:"", chci:[], videla:[], vlastni:[], nalada:"", delka:0, pohled:"vse"}, nacti() || {});
+if (!Array.isArray(stav.chci)) stav.chci = [];
+if (!Array.isArray(stav.videla)) stav.videla = [];
+if (!Array.isArray(stav.vlastni)) stav.vlastni = [];
+if (!stav.hotovo || typeof stav.hotovo !== "object") stav.hotovo = {};
+function uloz() {
+  try { localStorage.setItem(KLIC, JSON.stringify(stav)); }
+  catch (e) { ulozisteOk = false; ukazUloziste(); }
+}
+function ukazUloziste() { document.getElementById("bezpameti").hidden = ulozisteOk; }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bezHacku = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const $ = id => document.getElementById(id);
+function ukaz(obrazovka) {
+  for (const s of document.querySelectorAll("section[data-obrazovka]")) s.hidden = s.dataset.obrazovka !== obrazovka;
+  for (const b of document.querySelectorAll("nav button")) b.setAttribute("aria-current", b.dataset.jdi === obrazovka);
+  if (obrazovka === "uklid") kresliUklid();
+  if (obrazovka === "film") kresliFilmy();
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-jdi]");
+  if (b) ukaz(b.dataset.jdi);
+});
+
+// Vyber ukolu podle casu, mistnosti a toho, co dlouho cekalo.
+const DEN = 86400000;
+const MISTNOSTI = [...new Set(UKOLY.map(u => u[0]))];
+const idUkolu = u => u[0] + "|" + u[1];
+const PODLE_ID = new Map(UKOLY.map(u => [idUkolu(u), u]));
+function skore(u) {
+  const d = stav.hotovo[idUkolu(u)];
+  if (!d) return 1 + Math.random() * 0.8;
+  const pomer = (Date.now() - d) / DEN / u[3];
+  return pomer < 0.5 ? pomer * 0.2 : Math.min(pomer, 3) + Math.random() * 0.4;
+}
+function kandidati(vynechat) {
+  return UKOLY.filter(u => (!stav.mistnost || u[0] === stav.mistnost) && !vynechat.has(idUkolu(u)))
+    .map(u => [skore(u), u]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+}
+const soucet = () => stav.seznam.polozky.reduce((s, p) => s + PODLE_ID.get(p.id)[2], 0);
+function vyber(limit) {
+  const max = {10:3, 20:4, 40:6, 60:8}[limit] || 6;
+  const strop = Math.max(5, Math.ceil(limit * 0.55));
+  const vysledek = [], vzaty = new Set();
+  let zbyva = limit;
+  for (const u of kandidati(vzaty)) {
+    if (vysledek.length >= max) break;
+    if (u[2] > zbyva || u[2] > strop) continue;
+    vysledek.push({id: idUkolu(u), ok: false}); vzaty.add(idUkolu(u)); zbyva -= u[2];
+  }
+  return vysledek;
+}
+function novySeznam(limit) {
+  stav.seznam = {limit, polozky: vyber(limit), vynechane: [], konec: null, zbytek: null};
+  uloz(); ukaz("uklid");
+}
+function vymen(i) {
+  const s = stav.seznam, stary = PODLE_ID.get(s.polozky[i].id);
+  const volno = s.limit - soucet() + stary[2];
+  const uvnitr = new Set([...s.polozky.map(p => p.id), ...s.vynechane]);
+  let novy = kandidati(uvnitr).find(u => u[2] <= volno);
+  if (!novy) { s.vynechane = []; novy = kandidati(new Set(s.polozky.map(p => p.id))).find(u => u[2] <= volno); }
+  if (!novy) return hlaska("Na výměnu už nic kratšího není. Klidně tenhle přeskoč.");
+  s.vynechane.push(s.polozky[i].id);
+  s.polozky[i] = {id: idUkolu(novy), ok: false};
+  uloz(); kresliUklid();
+}
+function preskoc(i) {
+  const s = stav.seznam;
+  s.vynechane.push(s.polozky[i].id); s.polozky.splice(i, 1);
+  uloz(); kresliUklid();
+}
+function odskrtni(i) {
+  const p = stav.seznam.polozky[i];
+  p.ok = !p.ok;
+  if (p.ok) { p.drive = stav.hotovo[p.id] || null; stav.hotovo[p.id] = Date.now(); }
+  else if (p.drive) stav.hotovo[p.id] = p.drive;
+  else delete stav.hotovo[p.id];
+  uloz(); kresliUklid();
+}
+function hlaska(t) { $("hlaska").textContent = t; }
+function kresliUklid() {
+  const s = stav.seznam;
+  $("mistnosti").innerHTML = ["", ...MISTNOSTI].map(m =>
+    `<button data-mistnost="${esc(m)}" aria-pressed="${stav.mistnost === m}">${esc(m || "Celý byt")}</button>`).join("");
+  $("casy2").innerHTML = [10,20,40,60].map(c => `<button data-cas="${c}" aria-pressed="${!!s && s.limit === c}">${c} min</button>`).join("");
+  $("hlaska").textContent = "";
+  $("odpocet").hidden = !s || !s.polozky.length;
+  $("konecUklidu").hidden = true;
+  if (!s) { $("ukoly").innerHTML = '<p class="karta">Vyber, kolik máš času. I deset minut je krásných deset minut.</p>'; $("souhrn").textContent = ""; return; }
+  const hotove = s.polozky.filter(p => p.ok).length;
+  $("souhrn").textContent = s.polozky.length ? `${soucet()} z ${s.limit} minut · hotovo ${hotove} z ${s.polozky.length}` : "";
+  $("ukoly").innerHTML = s.polozky.length ? s.polozky.map((p, i) => {
+    const u = PODLE_ID.get(p.id);
+    return `<article class="karta ukol${p.ok ? " ok" : ""}">
+      <button class="fajfka" data-ok="${i}" aria-pressed="${p.ok}" aria-label="Hotovo: ${esc(u[1])}">${p.ok ? "&#10003;" : ""}</button>
+      <div><h3>${esc(u[1])}</h3><div class="mut">${esc(u[0])} · asi ${u[2]} min</div>
+      ${p.ok ? "" : `<div class="rada"><button data-vymen="${i}">Vyměnit</button><button data-preskoc="${i}">Přeskočit</button></div>`}</div></article>`;
+  }).join("") : '<p class="karta">Nic tu nezbylo, a to je úplně v pořádku. Můžeš rovnou na film.</p>';
+  $("konecUklidu").hidden = !(hotove === s.polozky.length);
+  $("odpocet").hidden = !s.polozky.length || hotove === s.polozky.length;
+  kresliCas();
+}
+function zbyvaSekund() {
+  const s = stav.seznam;
+  if (s.konec) return Math.max(0, Math.ceil((s.konec - Date.now()) / 1000));
+  return s.zbytek != null ? s.zbytek : s.limit * 60;
+}
+function kresliCas() {
+  const s = stav.seznam;
+  if (!s) return;
+  const z = zbyvaSekund();
+  $("cas").textContent = `${Math.floor(z / 60)}:${String(z % 60).padStart(2, "0")}`;
+  $("start").textContent = s.konec && z > 0 ? "Pauza" : (s.zbytek != null && z > 0 ? "Pokračovat" : "Spustit odpočet");
+  $("docas").hidden = z > 0;
+}
+$("start").onclick = () => {
+  const s = stav.seznam, z = zbyvaSekund();
+  if (s.konec && z > 0) { s.zbytek = z; s.konec = null; }
+  else { s.konec = Date.now() + (z > 0 ? z : s.limit * 60) * 1000; s.zbytek = null; }
+  uloz(); kresliCas();
+};
+$("znovu").onclick = () => { stav.seznam.konec = null; stav.seznam.zbytek = null; uloz(); kresliCas(); };
+setInterval(() => { if (stav.seznam && stav.seznam.konec) kresliCas(); }, 500);
+document.addEventListener("visibilitychange", kresliCas);
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.cas) novySeznam(+d.cas);
+  else if (d.mistnost !== undefined) { stav.mistnost = d.mistnost; if (stav.seznam) novySeznam(stav.seznam.limit); else { uloz(); kresliUklid(); } }
+  else if (d.ok) odskrtni(+d.ok);
+  else if (d.vymen) vymen(+d.vymen);
+  else if (d.preskoc) preskoc(+d.preskoc);
+});
+// Zahodit polozky z drivejsi verze, ktere uz neexistuji.
+if (stav.seznam) {
+  if (!Array.isArray(stav.seznam.polozky)) stav.seznam = null;
+  else stav.seznam.polozky = stav.seznam.polozky.filter(p => PODLE_ID.has(p.id));
+}
+
+// Vyber filmu a osobni seznamy.
+const NALADY = [["","Cokoliv"],["smich","Zasmát se"],["pohoda","Pohodu"],["romantika","Romantiku"],["dojeti","Dojmout se"],["napeti","Napětí"],["svatky","Pohádky a svátky"]];
+const DELKY = [[0,"Jakákoliv"],[100,"Do 100 minut"],[125,"Do 125 minut"]];
+let tip = null;
+const vsechnyFilmy = () => FILMY.concat(stav.vlastni.map(f => ({...f, vlastni: true})));
+const klicF = f => f.t + "|" + (f.r || "");
+function vyhovuje(f) {
+  return (!stav.nalada || (f.n || []).includes(stav.nalada)) && (!stav.delka || (f.d && f.d <= stav.delka));
+}
+function kartaFilmu(f) {
+  const k = esc(klicF(f)), chci = stav.chci.includes(klicF(f)), videla = stav.videla.includes(klicF(f));
+  const udaje = [f.r, f.d ? f.d + " min" : "", f.z].filter(Boolean).join(" · ");
+  return `<article class="karta"><h3>${esc(f.t)}</h3><div class="mut">${esc(udaje)}</div><p>${esc(f.v || "")}</p>
+    <div class="rada"><button data-chci="${k}" aria-pressed="${chci}">Chci vidět</button><button data-videla="${k}" aria-pressed="${videla}">Viděla jsem</button>
+    ${f.vlastni ? `<button data-smazat="${k}">Smazat</button>` : ""}</div></article>`;
+}
+function kresliFilmy() {
+  $("nalady").innerHTML = NALADY.map(([k, n]) => `<button data-nalada="${k}" aria-pressed="${stav.nalada === k}">${n}</button>`).join("");
+  $("delky").innerHTML = DELKY.map(([k, n]) => `<button data-delka="${k}" aria-pressed="${stav.delka === k}">${n}</button>`).join("");
+  $("pohledy").innerHTML = [["vse","Všechny"],["chci","Chci vidět"],["videla","Viděla jsem"]].map(([k, n]) =>
+    `<button data-pohled="${k}" aria-pressed="${stav.pohled === k}">${n}${k === "vse" ? "" : " (" + stav[k].length + ")"}</button>`).join("");
+  $("tip").innerHTML = tip ? "<h2>Dnešní tip</h2>" + kartaFilmu(tip) : "";
+  // Ulozene seznamy se nefiltruji, aby v nich nic "nezmizelo".
+  const seznam = vsechnyFilmy().filter(f => stav.pohled === "vse" ? vyhovuje(f) : stav[stav.pohled].includes(klicF(f)));
+  seznam.sort((a, b) => a.t.localeCompare(b.t, "cs"));
+  $("pocet").textContent = "Filmů v seznamu: " + seznam.length;
+  $("filmy").innerHTML = seznam.map(kartaFilmu).join("") || '<p class="karta">Tady zatím nic není.</p>';
+}
+function vyberZaMe() {
+  let moznosti = vsechnyFilmy().filter(f => vyhovuje(f) && !stav.videla.includes(klicF(f)));
+  if (moznosti.length > 1 && tip) moznosti = moznosti.filter(f => klicF(f) !== klicF(tip));
+  tip = moznosti[Math.floor(Math.random() * moznosti.length)] || null;
+  kresliFilmy();
+  if (!tip) $("tip").innerHTML = '<p class="karta">Na tuhle kombinaci už nic neviděného nezbylo. Zkus jinou náladu nebo délku.</p>';
+  $("tip").scrollIntoView({block: "start"});
+}
+function prepni(pole, k) {
+  const i = stav[pole].indexOf(k);
+  if (i >= 0) stav[pole].splice(i, 1);
+  else { stav[pole].push(k); if (pole === "videla") stav.chci = stav.chci.filter(x => x !== k); }
+}
+$("vyber").onclick = vyberZaMe;
+$("pridat").onsubmit = e => {
+  e.preventDefault();
+  const t = $("fNazev").value.trim().slice(0, 100);
+  if (!t) { $("fStav").textContent = "Napiš prosím název filmu."; return; }
+  const min = parseInt($("fDelka").value, 10);
+  const film = {t, r: "", d: min > 0 && min < 600 ? min : 0, z: "můj film", n: $("fNalada").value ? [$("fNalada").value] : [], v: ""};
+  if (vsechnyFilmy().some(f => bezHacku(f.t) === bezHacku(t))) { $("fStav").textContent = "Tenhle film už v seznamu je."; return; }
+  stav.vlastni.push(film); stav.chci.push(klicF(film)); stav.pohled = "chci";
+  uloz(); e.target.reset(); $("fStav").textContent = "Přidáno do seznamu Chci vidět."; kresliFilmy();
+};
+$("fNalada").innerHTML = NALADY.map(([k, n]) => `<option value="${k}">${k ? n : "nezáleží"}</option>`).join("");
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.nalada !== undefined) { stav.nalada = d.nalada; tip = null; }
+  else if (d.delka !== undefined) { stav.delka = +d.delka; tip = null; }
+  else if (d.pohled) stav.pohled = d.pohled;
+  else if (d.chci) prepni("chci", d.chci);
+  else if (d.videla) prepni("videla", d.videla);
+  else if (d.smazat) {
+    stav.vlastni = stav.vlastni.filter(f => klicF(f) !== d.smazat);
+    stav.chci = stav.chci.filter(x => x !== d.smazat); stav.videla = stav.videla.filter(x => x !== d.smazat);
+    if (tip && klicF(tip) === d.smazat) tip = null;
+  } else return;
+  uloz(); kresliFilmy();
+});
+
+// Vyhledavani v tahaku (bez ohledu na diakritiku) a start aplikace.
+function kresliRady() {
+  const slova = bezHacku($("hledat").value).split(/\s+/).filter(Boolean);
+  const nalezene = RADY.filter(r => { const t = bezHacku(r[0] + " " + r[1]); return slova.every(s => t.includes(s)); });
+  $("rady").innerHTML = nalezene.map(r => `<details class="karta"${slova.length && nalezene.length < 4 ? " open" : ""}><summary>${esc(r[0])}</summary>
+    <ol>${r[2].map(k => `<li>${esc(k)}</li>`).join("")}</ol>${r[3] ? `<p><strong>Pozor:</strong> ${esc(r[3])}</p>` : ""}</details>`).join("")
+    || '<p class="karta">Nic jsem nenašel. Zkus kratší slovo, třeba „víno“ nebo „hrnec“.</p>';
+}
+$("hledat").addEventListener("input", kresliRady);
+kresliRady();
+ukazUloziste();
+ukaz("domu");
+
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>
