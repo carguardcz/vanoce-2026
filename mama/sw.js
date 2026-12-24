@@ -1,7 +1,15 @@
-const C='darky-mama-7d132bdf78',P='darky-mama-';
+const C='darky-mama-9136ec209d',P='darky-mama-',A=[];
 const F=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
-e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r})
-.catch(()=>caches.open(C).then(c=>c.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode==='navigate'?c.match('./'):Response.error())))))});
+const uloz=(q,r)=>caches.open(C).then(c=>c.put(q,r)).catch(()=>{});
+const zCache=q=>caches.open(C).then(c=>c.match(q,{ignoreSearch:true}));
+self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin)return;
+const zeSite=o=>fetch(q,o).then(r=>{if(r.status===200)e.waitUntil(uloz(q,r.clone()));return r});
+const soubor=A.some(x=>u.href===new URL(x,self.registration.scope).href);
+e.respondWith(soubor?zCache(q).then(r=>r||zeSite({cache:'no-cache'})):zeSite({cache:'no-cache'}).catch(()=>zCache(q).then(r=>r||(q.mode==='navigate'?zCache('./'):Response.error()))))});
+let bezi=false;
+self.addEventListener('message',e=>{if(e.data!=='stahni'||bezi)return;bezi=true;
+e.waitUntil((async()=>{const c=await caches.open(C),f=A.slice();
+const delnik=async()=>{while(f.length){const u=f.shift();try{if(!(await c.match(u))){const r=await fetch(u,{cache:'no-cache'});if(r.status===200)await c.put(u,r)}}catch(x){}}};
+await Promise.all([delnik(),delnik(),delnik()]);bezi=false})())});
