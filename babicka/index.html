@@ -57,6 +57,11 @@ textarea{min-height:150px;resize:vertical}
 
 .mrizka{list-style:none;padding:0;margin:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr))}
 .mrizka li{display:flex}
+@media(min-width:350px) and (max-width:560px){
+  html:not(.velke) .mrizka{grid-template-columns:1fr 1fr;gap:12px}
+  html:not(.velke) .kr-text{padding:10px 10px 14px}
+  html:not(.velke) .kr-text strong{font-size:20px;hyphens:auto;overflow-wrap:anywhere}
+}
 .kr{display:flex;flex-direction:column;width:100%;background:var(--papir);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--text);box-shadow:0 4px 16px #4a2a141f;transition:transform .15s}
 .kr:hover{transform:translateY(-3px)}
 .kr-foto{position:relative;display:block;aspect-ratio:4/3;background:var(--zlata)}
@@ -394,14 +399,17 @@ function lista(cesta) {
 }
 
 const STRANKY = {};   /* cesta -> funkce(arg, arg2) */
-let posledniHash = null;
+let posledniHash = null, vratitNa = 0;
+const mista = {};   /* hloubka historie -> {h: adresa, y: posun}, aby Zpět vrátilo na stejné místo */
+try { history.scrollRestoration = 'manual'; } catch (e) { /* starší prohlížeč */ }
 function kresli() {
   const [, cesta = '', arg, arg2] = (location.hash || '#/').split('/');
   if (cesta !== 'v') { nezhasinat(false); ztichni(); }
   lista(cesta);
   document.body.dataset.stranka = cesta || 'uvod';
   (STRANKY[cesta] || STRANKY[''])(arg, arg2);
-  if (posledniHash !== location.hash) window.scrollTo(0, 0);
+  if (posledniHash !== location.hash) window.scrollTo(0, vratitNa);
+  vratitNa = 0;
   posledniHash = location.hash;
 }
 /* překreslí stránku a zachová místo, kde se četlo, i tlačítko pod prstem */
@@ -411,7 +419,14 @@ function prekresli() {
   window.scrollTo(0, y);
   if (id && document.getElementById(id)) document.getElementById(id).focus({preventScroll: true});
 }
-window.addEventListener('hashchange', () => { oznacHistorii(); kresli(); });
+window.addEventListener('hashchange', () => {
+  mista[hloubka] = {h: posledniHash, y: window.scrollY};
+  const zpetne = history.state && typeof history.state.d === 'number';
+  oznacHistorii();
+  const m = mista[hloubka];
+  vratitNa = zpetne && m && m.h === location.hash ? m.y : 0;
+  kresli();
+});
 
 /* ---------- úvod ---------- */
 const SEZONY = [
@@ -477,6 +492,13 @@ function hledej(q, rs) {
 }
 const projde = r => (!filtr.rychle || (celkem(r) > 0 && celkem(r) <= 30)) && (!filtr.snadne || r.obt === 1) && (!filtr.bezmasa || bezMasa(r));
 
+/* hledání mimo kuchařku: potřebuje internet, otevírá se v novém okně */
+const WEBY = [['TopRecepty', 'https://www.toprecepty.cz/vyhledavani-receptu?term='], ['Recepty.cz', 'https://www.recepty.cz/vyhledavani?text='],
+  ['Videa na YouTube', 'https://www.youtube.com/results?search_query=recept+']];
+const venku = (text, adresa) => '<a class="tl" href="' + esc(adresa) + '" target="_blank" rel="noopener">' + esc(text) + ' ↗</a>';
+const najdiVenku = q => '<section class="venku netisk"><h2>Hledat dál na internetu</h2><p>Další recepty na „' + esc(q) + '“:</p><div class="akce">' +
+  WEBY.map(w => venku(w[0], w[1] + encodeURIComponent(q))).join('') + '</div></section>';
+
 function seznam(nadpis, zaklad, prazdne, kat) {
   const chip = (h, t, a) => '<a href="' + h + '"' + (a ? ' aria-current="page"' : '') + '>' + t + '</a>';
   $('#obsah').innerHTML = '<h1>' + esc(nadpis) + '</h1>' +
@@ -494,7 +516,7 @@ function seznam(nadpis, zaklad, prazdne, kat) {
     const rs = hledej(filtr.q, zaklad).filter(projde);
     $('#smazat').hidden = !filtr.q;
     $('#vysledky').innerHTML = '<p class="pocet">' + poctyReceptu(rs.length) + '</p>' + (rs.length ? mrizka(rs) :
-      '<p class="prazdno">' + (zaklad.length ? 'Nic neodpovídá. Zkuste kratší slovo nebo vypněte filtr.' : prazdne) + '</p>');
+      '<p class="prazdno">' + (zaklad.length ? 'Nic neodpovídá. Zkuste kratší slovo nebo vypněte filtr.' : prazdne) + '</p>') + (filtr.q.trim().length > 1 ? najdiVenku(filtr.q.trim()) : '');
   };
   inp.value = filtr.q; inp.oninput = ukaz; ukaz();
   inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
@@ -655,6 +677,7 @@ function detail(id) {
     '<section class="moje netisk"><label for="poznamka">Moje poznámka k receptu</label><textarea id="poznamka" maxlength="1000" placeholder="třeba: dát méně cukru"></textarea></section>' +
     (poznamky[id] ? '<p class="jen-tisk"><strong>Moje poznámka:</strong> ' + esc(poznamky[id]) + '</p>' : '') +
     '<div class="akce netisk"><button id="tisk">Vytisknout recept</button><button id="do-tydne">Dát do jídelníčku</button>' +
+    venku('Podívat se na videu', WEBY[2][1] + encodeURIComponent(r.n.replace(/\s*\(.*?\)/g, ''))) +
     (r.vlastni ? '<button id="upravit">Upravit recept</button><button id="odstranit">Smazat recept</button>' : '') + '</div>' +
     '<div id="dny" class="akce netisk" hidden></div>' +
     '<p class="jen-tisk podpis"><em>Babiččina kuchařka · S láskou Vadim</em></p>' +
